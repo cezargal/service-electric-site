@@ -1,18 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf4ff"/><stop offset="1" stop-color="#b8d8f5"/></linearGradient><linearGradient id="navy" x2="0" y2="1"><stop stop-color="#102d50"/><stop offset="1" stop-color="#06172b"/></linearGradient><linearGradient id="blue"><stop stop-color="#0876df"/><stop offset="1" stop-color="#25a5ff"/></linearGradient></defs>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#061321"/><stop offset=".58" stop-color="#0a2943"/><stop offset="1" stop-color="#020a13"/></linearGradient>
+ <linearGradient id="blue"><stop stop-color="#0877ff"/><stop offset="1" stop-color="#20c4ff"/></linearGradient>
+ <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#f3f7fa"/><stop offset=".5" stop-color="#9eabb7"/><stop offset="1" stop-color="#e5ebf0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
 <rect width="1200" height="630" fill="url(#bg)"/>
-<path d="M0 0H1200V630H0Z" fill="#0a2039" opacity=".08"/>
-<g opacity=".95"><rect x="675" y="0" width="525" height="490" fill="#d7e8f7"/><rect x="720" y="0" width="480" height="455" fill="#f4f8fc"/><path d="M700 0V470M845 0V470M990 0V470M1135 0V470" stroke="#9bb7d1" stroke-width="12"/><path d="M675 170H1200M675 330H1200" stroke="#9bb7d1" stroke-width="12"/><rect x="710" y="485" width="490" height="18" fill="#657d95"/></g>
-<g><path d="M800 355H1200V510H800Z" fill="#172b40"/><path d="M800 385H1200M800 425H1200M800 465H1200" stroke="#8ca4ba" stroke-width="9"/><path d="M820 350V510M1180 350V510" stroke="#8ca4ba" stroke-width="9"/></g>
-<rect x="1040" y="175" width="110" height="215" rx="12" fill="#c8d2dc" stroke="#4b6178" stroke-width="7"/><circle cx="1095" cy="220" r="25" fill="#172b40"/><circle cx="1095" cy="220" r="12" fill="#40a9ff"/><g fill="#465d73"><circle cx="1070" cy="278" r="5"/><circle cx="1090" cy="278" r="5"/><circle cx="1110" cy="278" r="5"/><circle cx="1130" cy="278" r="5"/></g><rect x="1072" y="320" width="46" height="28" rx="5" fill="#0b76d1"/>
-<rect x="910" y="60" width="120" height="62" rx="25" fill="#253d55"/><path d="M935 92Q970 35 1005 92" fill="#101f32"/><circle cx="970" cy="92" r="13" fill="#35a7ff"/>
-<rect x="0" y="0" width="720" height="630" fill="url(#navy)"/>
-<path d="M0 0H720V630H0Z" fill="#06182d" opacity=".26"/>
-<g transform="translate(48 34)"><path d="M15 36L75 0L135 36V112L75 151L15 112Z" fill="none" stroke="#32a4ff" stroke-width="9"/><path d="M35 62L75 31L115 62V106H35Z" fill="none" stroke="#fff" stroke-width="7"/><path d="M82 59L59 91H80L70 121L104 80H84L98 59Z" fill="#ffcc22"/></g>
-<text x="210" y="84" fill="#fff" font-family="Arial,sans-serif" font-size="49" font-weight="900">SERVICE <tspan fill="#35a4ff">ELECTRIC</tspan></text><text x="213" y="126" fill="#d6e9fb" font-family="Arial,sans-serif" font-size="27" font-weight="700">by Cezar Gălățanu</text>
-<text x="50" y="230" fill="#fff" font-family="Arial,sans-serif" font-size="43" font-weight="900">NU MAI PIERDE TIMP</text><text x="50" y="285" fill="#ffd02a" font-family="Arial,sans-serif" font-size="55" font-weight="900">CU DRUMURI!</text><text x="50" y="337" fill="#fff" font-family="Arial,sans-serif" font-size="38" font-weight="900">NOI VENIM LA TINE!</text>
-<path d="M50 358H655" stroke="#28a0ff" stroke-width="6"/>
-<g font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#f5f9ff">
-<text x="55" y="407">✓ Interfoane și videointerfoane</text><text x="55" y="447">✓ Cartele și control acces</text><text x="55" y="487">✓ Automatizări porți și garaje</text><text x="55" y="527">✓ Bariere auto</text><text x="380" y="407">✓ Supraveghere video</text><text x="380" y="447">✓ Sisteme de alarmă</text><text x="380" y="487">✓ Ofertare la locație</text><text x="380" y="527">✓ Intervenții la domiciliu</text></g>
-<rect x="0" y="555" width="1200" height="75" fill="#031326"/><text x="42" y="608" fill="#ffd02a" font-family="Arial,sans-serif" font-size="48" font-weight="900">0733 928 730</text><text x="500" y="585" fill="#fff" font-family="Arial,sans-serif" font-size="23" font-weight="700">Botoșani și împrejurimi</text><text x="500" y="615" fill="#b9d7f4" font-family="Arial,sans-serif" font-size="20">service-electric.ro • Acceptăm plata cu cardul</text>
+<circle cx="1000" cy="235" r="270" fill="#0c4b79" opacity=".2"/>
+<path d="M0 0H1200V630H0Z" fill="none" stroke="#2aa7ff" stroke-opacity=".18" stroke-width="2"/>
+<!-- modern residence and gate -->
+<g opacity=".94">
+ <rect x="770" y="35" width="430" height="390" fill="#19344b"/>
+ <rect x="800" y="60" width="400" height="340" fill="#d7e5ef"/>
+ <path d="M800 60H1200V400H800Z" fill="#b6c8d7"/>
+ <g fill="#17334c"><rect x="825" y="90" width="92" height="105"/><rect x="945" y="90" width="92" height="105"/><rect x="1065" y="90" width="105" height="105"/><rect x="825" y="220" width="92" height="105"/><rect x="945" y="220" width="92" height="105"/><rect x="1065" y="220" width="105" height="105"/></g>
+ <g fill="#75caff" opacity=".55"><path d="M835 100h72v85h-72zM955 100h72v85h-72zM1075 100h85v85h-85zM835 230h72v85h-72zM955 230h72v85h-72zM1075 230h85v85h-85z"/></g>
+ <path d="M745 390H1200V515H745Z" fill="#111d29"/>
+ <path d="M745 420H1200M745 460H1200M745 500H1200" stroke="#879bab" stroke-width="8"/>
+ <path d="M765 390V515M1180 390V515" stroke="#879bab" stroke-width="8"/>
+ <rect x="1000" y="330" width="18" height="55" rx="7" fill="#ffb52e"/><path d="M1000 330h18l-4-22h-10z" fill="#ffcf69"/>
+</g>
+<!-- intercom panel -->
+<g transform="translate(800 185)">
+ <rect x="0" y="0" width="112" height="220" rx="12" fill="url(#metal)" stroke="#dce7f0" stroke-width="3"/>
+ <rect x="15" y="18" width="82" height="58" rx="7" fill="#182c3e"/>
+ <circle cx="56" cy="47" r="16" fill="#071421" stroke="#42b8ff" stroke-width="4"/>
+ <circle cx="56" cy="47" r="6" fill="#7bd5ff"/>
+ <rect x="18" y="91" width="76" height="28" rx="4" fill="#263e52"/>
+ <g fill="#32485b"><circle cx="31" cy="143" r="7"/><circle cx="56" cy="143" r="7"/><circle cx="81" cy="143" r="7"/><circle cx="31" cy="168" r="7"/><circle cx="56" cy="168" r="7"/><circle cx="81" cy="168" r="7"/></g>
+ <rect x="34" y="190" width="44" height="15" rx="4" fill="#0877ff"/>
+</g>
+<!-- camera -->
+<g transform="translate(1060 40)"><path d="M0 24Q0 0 25 0H100Q125 0 125 24V65H0Z" fill="#e9f0f5" stroke="#8194a5" stroke-width="4"/><path d="M20 65L5 92H112L100 65Z" fill="#243b50"/><circle cx="64" cy="34" r="22" fill="#0b1b2b" stroke="#4ebdff" stroke-width="5"/><circle cx="64" cy="34" r="9" fill="#6bd0ff"/></g>
+<!-- brand shield -->
+<g transform="translate(48 35)">
+ <path d="M12 35L82 4L152 35V126Q82 174 82 174Q12 126 12 126Z" fill="#071b30" stroke="url(#blue)" stroke-width="9"/>
+ <path d="M38 76L82 39L126 76V119H38Z" fill="none" stroke="#fff" stroke-width="7"/>
+ <path d="M91 62L67 100H88L76 139L111 87H91L105 62Z" fill="#20baff"/>
+</g>
+<text x="225" y="92" fill="#fff" font-family="Arial,sans-serif" font-size="52" font-weight="900" letter-spacing="-1">SERVICE ELECTRIC</text>
+<text x="228" y="135" fill="#b9dfff" font-family="Arial,sans-serif" font-size="28" font-weight="700">by Cezar Gălățanu</text>
+<rect x="225" y="153" width="420" height="5" rx="3" fill="url(#blue)"/>
+<text x="50" y="255" fill="#fff" font-family="Arial,sans-serif" font-size="34" font-weight="900">SOLUȚII COMPLETE</text>
+<text x="50" y="296" fill="#42baff" font-family="Arial,sans-serif" font-size="31" font-weight="900">PENTRU SIGURANȚA TA</text>
+<g font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f8fc">
+ <circle cx="61" cy="350" r="6" fill="#24b7ff"/><text x="82" y="357">Interfoane și videointerfoane</text>
+ <circle cx="61" cy="395" r="6" fill="#24b7ff"/><text x="82" y="402">Control acces și cartele</text>
+ <circle cx="61" cy="440" r="6" fill="#24b7ff"/><text x="82" y="447">Automatizări porți și uși de garaj</text>
+ <circle cx="61" cy="485" r="6" fill="#24b7ff"/><text x="82" y="492">Supraveghere video și sisteme de alarmă</text>
+ <circle cx="61" cy="530" r="6" fill="#24b7ff"/><text x="82" y="537">Soluții pentru asociații de proprietari</text>
+</g>
+<rect x="0" y="565" width="1200" height="65" fill="#020b15"/>
+<rect x="0" y="565" width="1200" height="4" fill="url(#blue)"/>
+<text x="48" y="610" fill="#fff" font-family="Arial,sans-serif" font-size="39" font-weight="900">0733 928 730</text>
+<text x="435" y="594" fill="#d5eaff" font-family="Arial,sans-serif" font-size="20" font-weight="700">office@service-electric.ro</text>
+<text x="435" y="618" fill="#5ebdff" font-family="Arial,sans-serif" font-size="19" font-weight="700">service-electric.ro • Botoșani și împrejurimi</text>
 </svg>

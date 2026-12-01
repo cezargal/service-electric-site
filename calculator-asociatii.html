@@ -62,7 +62,7 @@ function tariff(key){return tariffs[key]&&Number(tariffs[key].pret_unitar)>0?Num
 function recalc(){
  const apt=Math.max(1,Math.min(500,num('apartments'))),stairs=Math.max(1,Math.min(30,num('stairs'))),sys=$('system').value;
  const base=tariff(sys);lines=[];let total=0;
- if(base>0){const v=apt*base;lines.push({name:tariffs[sys].denumire,qty:apt,unit:'apartamente',value:v});total+=v}
+ if(base>0){const v=apt*base;lines.push({name:tariffs[sys].denumire+' · include 2 cartele / apartament',qty:apt,unit:'apartamente',value:v});total+=v;lines.push({name:'Cartele de apartament incluse în pachet',qty:apt*2,unit:'buc',value:0})}
  const add=(check,key,qid,label)=>{if($(check).checked&&tariff(key)>0){const qty=Math.max(1,num(qid));const value=qty*tariff(key);lines.push({name:label||tariffs[key].denumire,qty,unit:tariffs[key].unitate,value});total+=value}};
  add('yala','yala_electromagnetica','yalaQty');add('amortizor','amortizor_hidraulic','amortizorQty');add('tag','tag_acces','tagQty');
  if($('labor').checked)add('labor','manopera_apartament','apartments');

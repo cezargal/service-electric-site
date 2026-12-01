@@ -12,7 +12,7 @@
 .main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,.75fr);gap:18px;margin:24px auto 60px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 28px #06111d08}.card h2{margin:0 0 14px;font-size:18px;color:#10243a}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.field label{font-size:12px;font-weight:850;color:#344454}.field input,.field select{width:100%;border:1px solid #d5dee7;border-radius:10px;padding:12px;background:white;font:inherit;color:#152536}
 .options{display:grid;gap:10px;margin:14px 0}.option{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:12px}.option input{width:18px;height:18px;accent-color:var(--blue)}.option span{font-size:13px;font-weight:750}.option small{display:block;color:var(--muted);font-weight:500;font-size:11px}
 .qty{width:82px!important;margin-left:auto;padding:8px!important}.estimate{position:sticky;top:18px;background:linear-gradient(145deg,#071a2c,#0c3455);color:white;border-radius:16px;padding:22px;box-shadow:0 16px 38px #071a3824}.estimate h2{color:white;margin:0 0 5px}.muted{color:#b6c8d8;font-size:12px}.total{font-size:34px;font-weight:950;letter-spacing:-1px;margin:12px 0 2px}.lines{border-top:1px solid #ffffff2c;margin-top:16px;padding-top:10px}.line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;color:#dce8f3;font-size:12px}.line strong{white-space:nowrap}.notice{font-size:11px;color:#b8cce0;line-height:1.5;margin-top:14px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:13px 18px;font-size:13px;font-weight:900;cursor:pointer;background:var(--blue);color:white}.btn:disabled{opacity:.55;cursor:not-allowed}.submit{width:100%;margin-top:8px}.status{padding:12px;border-radius:10px;background:#eef6ff;color:#17508b;font-size:13px;margin-top:12px}.status.err{background:#fff0f0;color:#9e2525}.status.ok{background:#eaf8ef;color:#17633a}.foot{text-align:center;color:#71808e;font-size:12px;padding:0 0 30px}
-.hidden{display:none!important}.honeypot{position:absolute;left:-10000px;opacity:0}
+.photo-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:9px;margin-top:8px}.photo-preview figure{margin:0;position:relative}.photo-preview img{width:100%;height:90px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}.photo-preview button{position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:24px;height:24px;background:#991b1b;color:#fff;font-weight:900;cursor:pointer}.photo-preview figcaption{font-size:10px;color:var(--muted);overflow-wrap:anywhere}.hidden{display:none!important}.honeypot{position:absolute;left:-10000px;opacity:0}
 @media(max-width:820px){.main{grid-template-columns:1fr}.estimate{position:static;order:-1}}@media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:17px}.hero{padding:36px 0}.total{font-size:30px}}
 </style></head>
 <body>
@@ -34,7 +34,10 @@
 <label class="option"><input id="amortizor" type="checkbox"><span>Bifează pentru a include: Amortizor hidraulic<small>Calculat per scară / intrare</small></span><input id="amortizorQty" class="qty" type="number" min="1" max="30" value="1" aria-label="Număr amortizoare"></label>
 <label class="option"><input id="tag" type="checkbox"><span>Bifează pentru a include: Taguri de acces suplimentare<small>Alege numărul de taguri</small></span><input id="tagQty" class="qty" type="number" min="1" max="500" value="10" aria-label="Număr taguri"></label>
 </div>
-<h2 style="margin-top:24px">3. Date de contact</h2>
+<h2 style="margin-top:24px">3. Fotografii ale instalației</h2>
+<p style="margin:0 0 10px;color:#526477;font-size:12px">Adaugă până la 5 fotografii cu interfonul existent, panoul de la intrare sau ușa scării. Fotografiile ne ajută să pregătim o ofertă corectă.</p>
+<div class="field"><label for="requestPhotos">Fotografii (JPG, PNG sau WebP · maximum 5 MB fiecare)</label><input id="requestPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small style="color:#6d7b89">Poți fotografia direct cu telefonul sau alege imagini din galerie.</small><div id="photoPreview" class="photo-preview"></div></div>
+<h2 style="margin-top:24px">4. Date de contact</h2>
 <div class="grid">
 <div class="field"><label for="name">Nume și prenume *</label><input id="name" autocomplete="name" required></div>
 <div class="field"><label for="phone">Telefon *</label><input id="phone" type="tel" autocomplete="tel" required></div>
@@ -98,6 +101,18 @@ async function loadTariffs(){
  if(!Object.keys(tariffs).length)$('estimateState').textContent='Tarifele sunt în curs de configurare. Poți trimite o solicitare pentru ofertă personalizată.';
  recalc();
 }
+let selectedPhotos=[];
+$('requestPhotos').addEventListener('change',()=>{
+ const incoming=Array.from($('requestPhotos').files||[]);
+ const total=selectedPhotos.length+incoming.length;
+ if(total>5){status('Poți atașa maximum 5 fotografii.','status err');$('requestPhotos').value='';return}
+ for(const f of incoming){if(!['image/jpeg','image/png','image/webp'].includes(f.type)){status('Acceptăm doar fotografii JPG, PNG sau WebP.','status err');continue}if(f.size>5*1024*1024){status('Fiecare fotografie trebuie să aibă maximum 5 MB.','status err');continue}selectedPhotos.push(f)}
+ $('requestPhotos').value='';renderPhotoPreview();
+});
+function renderPhotoPreview(){
+ $('photoPreview').innerHTML=selectedPhotos.map((f,i)=>{const u=URL.createObjectURL(f);return '<figure><img src="'+u+'" alt="Fotografie atașată"><button type="button" data-remove-photo="'+i+'" aria-label="Elimină fotografia">×</button><figcaption>'+String(f.name).replace(/[&<>"]/g,'')+'</figcaption></figure>'}).join('');
+ $('photoPreview').querySelectorAll('[data-remove-photo]').forEach(b=>b.onclick=()=>{selectedPhotos.splice(Number(b.dataset.removePhoto),1);renderPhotoPreview()});
+}
 ['apartments','stairs','system','postType','yala','yalaQty','amortizor','amortizorQty','tag','tagQty'].forEach(id=>$(id).addEventListener('input',recalc));
 $('send').onclick=async()=>{
  if($('website').value)return;
@@ -110,7 +125,20 @@ $('send').onclick=async()=>{
  const description='Solicitare ofertă pentru scară de bloc. '+c.apt+' apartamente, '+c.stairs+' scări, '+systemLabel+'. '+c.lines.map(x=>x.name+' x '+x.qty+' = '+money(x.value)).join('; ')+(c.total===null?' Estimare indisponibilă: '+c.missing.join('; '):' Total estimativ: '+money(c.total));
  const payload={numar:'CALC-'+Date.now().toString(36).toUpperCase(),nume:name,telefon:phone,email:$('email').value.trim()||null,adresa:address,asociatie:$('association').value.trim()||null,tip:'Ofertă interfon scară de bloc',descriere:description,configuratie:config,pret_estimativ:c.total,status:'Nou'};
  $('send').disabled=true;$('send').textContent='Se trimite…';
- try{const {data:created,error}=await sb.from('solicitari_instalare').insert(payload).select('id').single();if(error)throw error;let notify='';try{const n=await sb.functions.invoke('notify-installation-request',{body:{request_id:created.id}});if(n.error||n.data?.error)throw n.error||new Error(n.data.error);notify=' Am trimis și o notificare către echipa SERVICE ELECTRIC.';}catch(ne){console.error('Notificare solicitare:',ne);notify=' Solicitarea este salvată în aplicație; notificarea e-mail nu a putut fi confirmată.';}status('Solicitarea a fost trimisă. Te contactăm pentru verificarea configurației și oferta finală.'+notify,'status ok');$('send').textContent='Solicitare trimisă';}
+ try{
+ const {data:created,error}=await sb.from('solicitari_instalare').insert(payload).select('id').single();if(error)throw error;
+ let photoUrls=[],photoWarning='';
+ for(let i=0;i<selectedPhotos.length;i++){
+  const f=selectedPhotos[i],ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg',path='solicitari/'+created.id+'/'+(i+1)+'-'+crypto.randomUUID()+'.'+ext;
+  const up=await sb.storage.from('oferte').upload(path,f,{contentType:f.type,upsert:false});
+  if(up.error){photoWarning=' Unele fotografii nu au putut fi încărcate; te rugăm să ne contactezi telefonic.';console.error('Upload fotografie:',up.error);break}
+  const {data:pubUrl}=sb.storage.from('oferte').getPublicUrl(path);
+  photoUrls.push({url:pubUrl.publicUrl,name:f.name});
+ }
+ if(photoUrls.length){config.poze=photoUrls;const upd=await sb.from('solicitari_instalare').update({configuratie:config}).eq('id',created.id);if(upd.error){console.error('Salvare fotografii în solicitare:',upd.error);photoWarning=' Fotografiile au fost încărcate, dar asocierea lor cu solicitarea nu a putut fi confirmată.'}}
+ let notify='';try{const n=await sb.functions.invoke('notify-installation-request',{body:{request_id:created.id}});if(n.error||n.data?.error)throw n.error||new Error(n.data.error);notify=' Am trimis și o notificare către echipa SERVICE ELECTRIC.';}catch(ne){console.error('Notificare solicitare:',ne);notify=' Solicitarea este salvată în aplicație; notificarea e-mail nu a putut fi confirmată.';}
+ status('Solicitarea a fost trimisă. Te contactăm pentru verificarea configurației și oferta finală.'+photoWarning+notify,'status ok');$('send').textContent='Solicitare trimisă';
+}
  catch(e){status('Nu am putut trimite solicitarea: '+(e.message||'eroare de conexiune')+'. Te rugăm să ne suni la 0733 928 730.','status err');$('send').disabled=false;$('send').textContent='Solicită oferta finală';}
 };
 loadTariffs();

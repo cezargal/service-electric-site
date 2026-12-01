@@ -16,6 +16,25 @@
           "value": "no-cache"
         }
       ]
+    },
+    {
+      "source": "/calculator",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, max-age=0"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/calculator",
+      "destination": "/calculator-asociatii.html"
     }
   ]
 }

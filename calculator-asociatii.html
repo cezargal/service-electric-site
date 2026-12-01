@@ -98,6 +98,15 @@ function tariff(key){return tariffs[key]&&Number(tariffs[key].pret_unitar)>0?Num
 function recalc(){
  const aptRaw=$('apartments').value.trim(),apt=Math.max(1,Math.min(500,num('apartments'))),stairs=Math.max(1,Math.min(30,num('stairs'))),sys=$('system').value;
  const base=tariff(sys);lines=[];let total=0;
+ if(!workType()){
+  estimate=null;
+  $('total').textContent='— lei';
+  $('perApartment').textContent='';
+  $('estimateState').textContent='Alege mai întâi dacă instalăm un sistem nou sau modernizăm instalația existentă.';
+  $('lines').innerHTML='<div class="line"><span>Calculul va porni după alegerea tipului de lucrare.</span></div>';
+  $('send').disabled=true;
+  return {apt:aptRaw&&num('apartments')>=1?apt:0,stairs,sys,total:null,lines:[],missing:['Alege tipul lucrării']};
+ }
  if(!aptRaw||num('apartments')<1){
   estimate=null;
   $('total').textContent='— lei';$('perApartment').textContent='';

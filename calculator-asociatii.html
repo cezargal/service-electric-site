@@ -76,7 +76,7 @@ function recalc(){
  $('perApartment').textContent=estimate===null?'Solicită o ofertă personalizată.':money(total/apt)+' / apartament';
  $('estimateState').textContent=missing.length?missing.join(' · '):'Estimare calculată pentru '+apt+' apartamente și '+stairs+' scări';
  $('lines').innerHTML=lines.length?lines.map(x=>'<div class="line"><span>'+x.name+' × '+x.qty+'</span><strong>'+money(x.value)+'</strong></div>').join(''):'<div class="line"><span>Alege configurația pentru calcul</span></div>';
- $('send').disabled=!Object.keys(tariffs).length;
+ $('send').disabled=false;
  return {apt,stairs,sys,total:estimate,lines,missing};
 }
 async function loadTariffs(){

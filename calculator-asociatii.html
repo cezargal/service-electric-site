@@ -22,7 +22,7 @@
 <section class="card">
 <h2>1. Date despre imobil</h2>
 <div class="grid">
-<div class="field"><label for="apartments">Număr apartamente pe scară</label><input id="apartments" type="number" min="1" max="500" value="12"></div>
+<div class="field"><label for="apartments">Număr apartamente pe scară</label><input id="apartments" type="number" min="1" max="500" value="" placeholder="Ex. 12"></div>
 <div class="field"><label for="stairs">Număr scări / intrări incluse în ofertă</label><input id="stairs" type="number" min="1" max="30" value="1"></div>
 </div>
 <div class="field"><label for="system">Tipul sistemului</label><select id="system"><option value="kit_digital">Interfon digital</option><option value="kit_analogic">Interfon analogic</option><option value="kit_video">Videointerfon</option></select></div>
@@ -60,8 +60,16 @@ const num=id=>Math.max(0,Number($(id).value||0));
 function status(text,kind='status'){$('formMsg').className=kind;$('formMsg').textContent=text}
 function tariff(key){return tariffs[key]&&Number(tariffs[key].pret_unitar)>0?Number(tariffs[key].pret_unitar):0}
 function recalc(){
- const apt=Math.max(1,Math.min(500,num('apartments'))),stairs=Math.max(1,Math.min(30,num('stairs'))),sys=$('system').value;
+ const aptRaw=$('apartments').value.trim(),apt=Math.max(1,Math.min(500,num('apartments'))),stairs=Math.max(1,Math.min(30,num('stairs'))),sys=$('system').value;
  const base=tariff(sys);lines=[];let total=0;
+ if(!aptRaw||num('apartments')<1){
+  estimate=null;
+  $('total').textContent='— lei';$('perApartment').textContent='';
+  $('estimateState').textContent='Introdu numărul de apartamente pentru a calcula oferta.';
+  $('lines').innerHTML='<div class="line"><span>Calculatorul pornește fără date precompletate.</span></div>';
+  $('send').disabled=true;
+  return {apt:0,stairs,sys,total:null,lines:[],missing:['Completează numărul de apartamente']};
+ }
  $('postTypeField').classList.toggle('hidden',sys!=='kit_digital');
  const postKey=$('postType').value;
  if(base>0){const v=apt*base;lines.push({name:tariffs[sys].denumire+' · include 2 cartele / apartament',qty:apt,unit:'apartamente',value:v});total+=v;lines.push({name:'Cartele de apartament incluse în pachet',qty:apt*2,unit:'buc',value:0})}
@@ -78,7 +86,7 @@ function recalc(){
  $('perApartment').textContent=estimate===null?'Solicită o ofertă personalizată.':money(total/apt)+' / apartament';
  $('estimateState').textContent=missing.length?missing.join(' · '):'Estimare calculată pentru '+apt+' apartamente și '+stairs+' scări / intrări';
  $('lines').innerHTML=lines.length?lines.map(x=>'<div class="line"><span>'+x.name+' × '+x.qty+'</span><strong>'+money(x.value)+'</strong></div>').join(''):'<div class="line"><span>Alege configurația pentru calcul</span></div>';
- $('send').disabled=false;
+ $('send').disabled=estimate===null;
  return {apt,stairs,sys,total:estimate,lines,missing};
 }
 async function loadTariffs(){
@@ -93,6 +101,7 @@ async function loadTariffs(){
 $('send').onclick=async()=>{
  if($('website').value)return;
  const name=$('name').value.trim(),phone=$('phone').value.trim(),address=$('address').value.trim();
+ if(!$('apartments').value.trim()||num('apartments')<1){status('Introdu numărul de apartamente.','status err');return}
  if(!name||!phone||!address){status('Completează numele, telefonul și adresa imobilului.','status err');return}
  if(phone.replace(/\D/g,'').length<9){status('Verifică numărul de telefon.','status err');return}
  const c=recalc(),systemLabel=$('system').selectedOptions[0].textContent;

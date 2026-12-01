@@ -488,6 +488,7 @@ async function loadOffer(){try{const {data,error}=await sbOffer.from('super_ofer
 </script><script id="mobile-menu-2026">
 document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('.mobileMenuBtn'),n=document.querySelector('.links');if(!b||!n)return;b.addEventListener('click',()=>{const o=n.classList.toggle('mobileOpen');b.setAttribute('aria-expanded',String(o));});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('mobileOpen');b.setAttribute('aria-expanded','false')}));});
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Ticker speed is centrally controlled from admin-anunturi.html. -->
 <script id="site-ticker-runtime">
 (()=>{const root=document.getElementById('siteTicker'),track=document.getElementById('tickerTrack'),pause=document.getElementById('tickerPause');if(!root||!track||!window.supabase)return;
 const client=window.supabase.createClient('https://typlkmoadfzjnhfguypg.supabase.co','sb_publishable_R3KwKUwz9Pwm0oQbap7PvQ_g1S-Citz');

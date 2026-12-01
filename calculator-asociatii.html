@@ -22,16 +22,17 @@
 <section class="card">
 <h2>1. Date despre imobil</h2>
 <div class="grid">
-<div class="field"><label for="apartments">Număr apartamente pe scară</label><input id="apartments" type="number" min="1" max="500" value="" placeholder="Ex. 12"></div>
+<div class="field"><label for="apartments">Număr apartamente pe scară *</label><small style="color:#6d7b89">Introdu numărul de apartamente pentru care dorești oferta.</small><input id="apartments" type="number" min="1" max="500" value="" placeholder="Ex. 12"></div>
 <div class="field"><label for="stairs">Număr scări / intrări incluse în ofertă</label><input id="stairs" type="number" min="1" max="30" value="1"></div>
 </div>
 <div class="field"><label for="system">Tipul sistemului</label><select id="system"><option value="kit_digital">Interfon digital</option><option value="kit_analogic">Interfon analogic</option><option value="kit_video">Videointerfon</option></select></div>
 <div class="field" id="postTypeField"><label for="postType">Tip post interior pentru sistemul digital</label><select id="postType"><option value="post_pas37a">Electra Classic Mini PAS.37A – 180 lei</option><option value="post_pas27n">Electra PAS.27N – 260 lei</option><option value="post_mcs47n">Electra MCS.47N video – 600 lei</option></select><small style="color:#6d7b89">Se calculează câte un post pentru fiecare apartament.</small></div>
 <h2 style="margin-top:24px">2. Opțiuni suplimentare</h2>
+<p style="margin:0 0 12px;color:#526477;font-size:12px;line-height:1.5"><strong>Important:</strong> Bifează căsuța din dreptul fiecărei opțiuni pe care o dorești. Introducerea unei cantități, fără bifarea căsuței, nu adaugă produsul în calcul.</p>
 <div class="options">
-<label class="option"><input id="yala" type="checkbox"><span>Yală electromagnetică<small>Calculată per scară / intrare</small></span><input id="yalaQty" class="qty" type="number" min="1" max="30" value="1" aria-label="Număr yale"></label>
-<label class="option"><input id="amortizor" type="checkbox"><span>Amortizor hidraulic<small>Calculat per scară / intrare</small></span><input id="amortizorQty" class="qty" type="number" min="1" max="30" value="1" aria-label="Număr amortizoare"></label>
-<label class="option"><input id="tag" type="checkbox"><span>Taguri de acces suplimentare<small>Alege numărul de taguri</small></span><input id="tagQty" class="qty" type="number" min="1" max="500" value="10" aria-label="Număr taguri"></label>
+<label class="option"><input id="yala" type="checkbox"><span>Bifează pentru a include: Yală electromagnetică<small>Calculată per scară / intrare</small></span><input id="yalaQty" class="qty" type="number" min="1" max="30" value="1" aria-label="Număr yale"></label>
+<label class="option"><input id="amortizor" type="checkbox"><span>Bifează pentru a include: Amortizor hidraulic<small>Calculat per scară / intrare</small></span><input id="amortizorQty" class="qty" type="number" min="1" max="30" value="1" aria-label="Număr amortizoare"></label>
+<label class="option"><input id="tag" type="checkbox"><span>Bifează pentru a include: Taguri de acces suplimentare<small>Alege numărul de taguri</small></span><input id="tagQty" class="qty" type="number" min="1" max="500" value="10" aria-label="Număr taguri"></label>
 </div>
 <h2 style="margin-top:24px">3. Date de contact</h2>
 <div class="grid">

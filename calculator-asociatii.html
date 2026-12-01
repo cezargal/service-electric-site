@@ -31,12 +31,12 @@
 <label class="product-card"><input type="radio" name="postChoice" value="post_pas27n"><img src="https://www.electra.ro/uploads/products2/PAS.27_web%20size.png" alt="Electra PAS.27N"><strong>Electra PAS.27N</strong><small>Post interior audio, finisaj negru</small><span class="price">260 lei / apartament</span></label>
 <label class="product-card"><input type="radio" name="postChoice" value="post_mcs47n"><img src="https://www.electra.ro/uploads/products2/MCS_web%20size.png" alt="Electra MCS.47N"><strong>Electra MCS.47N</strong><small>Post interior video 4,3″</small><span class="price">600 lei / apartament</span></label>
 </div><select id="postType" class="hidden"><option value="post_pas37a">PAS.37A</option><option value="post_pas27n">PAS.27N</option><option value="post_mcs47n">MCS.47N</option></select><small style="color:#6d7b89">Se calculează câte un post pentru fiecare apartament.</small></div>
-<div class="panel-card"><img src="https://www.electra.ro/uploads/products2/P4S.VBS%20web%20size.png" alt="Panou exterior Electra P4S.VBS"><div><strong>Panou exterior Electra P4S.VBS</strong><small>Panou audio digital pentru intrarea în bloc, cu tastatură iluminată și cititor RFID integrat</small></div></div>
+<div class="panel-card" id="panelCard"><img src="https://www.electra.ro/uploads/products2/P4S.VBS%20web%20size.png" alt="Panou exterior Electra P4S.VBS"><div><strong>Panou exterior Electra P4S.VBS</strong><small>Panou audio digital pentru intrarea în bloc, cu tastatură iluminată și cititor RFID integrat</small></div></div>
 <h2 style="margin-top:24px">2. Opțiuni suplimentare</h2>
 <p style="margin:0 0 12px;color:#526477;font-size:12px;line-height:1.5"><strong>Important:</strong> Bifează căsuța din dreptul fiecărei opțiuni pe care o dorești. Introducerea unei cantități, fără bifarea căsuței, nu adaugă produsul în calcul.</p>
 <div class="options">
 <label class="option"><input id="yala" type="checkbox"><img class="option-photo" src="https://www.electra.ro/uploads/products2/YEM.22N.png" alt="Yală electromagnetică Electra"><span class="option-copy"><strong>Yală electromagnetică Electra YEM.22N</strong><small>Se montează la ușa de acces a scării</small></span><input id="yalaQty" class="qty" type="number" min="1" max="30" value="1" aria-label="Număr yale"></label>
-<label class="option"><input id="amortizor" type="checkbox"><img class="option-photo" src="https://www.dormakaba.com/resource/blob/11987/ts_68_1200x1200-jpg-data.jpg" alt="Amortizor hidraulic de ușă"><span class="option-copy"><strong>Amortizor hidraulic de ușă</strong><small>Închidere controlată a ușii de acces</small></span><input id="amortizorQty" class="qty" type="number" min="1" max="30" value="1" aria-label="Număr amortizoare"></label>
+<label class="option"><input id="amortizor" type="checkbox"><img class="option-photo" src="https://dormakaba-res.cloudinary.com/image/upload/t_prod-detail-square/f_auto%2Cq_auto/v1745406134/dormakaba-prod/110000000630-im-66470101-ts68-i-46967-1200x1200.jpg" alt="Amortizor hidraulic de ușă"><span class="option-copy"><strong>Amortizor hidraulic de ușă</strong><small>Închidere controlată a ușii de acces</small></span><input id="amortizorQty" class="qty" type="number" min="1" max="30" value="1" aria-label="Număr amortizoare"></label>
 <label class="option"><input id="tag" type="checkbox"><img class="option-photo" src="https://www.electra.ro/uploads/products2/TAG.ELT.000.png" alt="Tag RFID Electra"><span class="option-copy"><strong>Cartele / taguri de acces Electra</strong><small>2 cartele sunt deja incluse pentru fiecare apartament</small></span><input id="tagQty" class="qty" type="number" min="1" max="500" value="10" aria-label="Număr taguri suplimentare"></label>
 </div>
 <h2 style="margin-top:24px">3. Date de contact</h2>
@@ -76,7 +76,7 @@ function recalc(){
   $('send').disabled=true;
   return {apt:0,stairs,sys,total:null,lines:[],missing:['Completează numărul de apartamente']};
  }
- $('postTypeField').classList.toggle('hidden',sys!=='kit_digital');
+ $('postTypeField').classList.toggle('hidden',sys!=='kit_digital');$('panelCard').classList.toggle('hidden',sys==='kit_analogic');
  const postKey=$('postType').value;
  if(base>0){const v=apt*base;lines.push({name:tariffs[sys].denumire+' · include 2 cartele / apartament',qty:apt,unit:'apartamente',value:v});total+=v;lines.push({name:'Cartele de apartament incluse în pachet',qty:apt*2,unit:'buc',value:0})}
  if(sys==='kit_digital'&&tariff(postKey)>0){const pv=apt*tariff(postKey);lines.push({name:tariffs[postKey].denumire,qty:apt,unit:'buc',value:pv});total+=pv}

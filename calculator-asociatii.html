@@ -27,14 +27,14 @@
 </div>
 <h2 style="margin-top:22px">2. Ce lucrare dorești?</h2>
 <div class="product-grid work-grid" id="workTypeCards">
-<label class="product-card"><input type="radio" name="workType" value="nou" checked><img src="https://infinityro.vtexassets.com/arquivos/ids/179979-800-800?aspect=true&height=800&v=637781943039130000&width=800" alt="Sistem interfon nou"><strong>Instalăm un sistem nou</strong><small>Montăm un sistem complet nou pentru scară.</small></label>
+<label class="product-card"><input type="radio" name="workType" value="nou"><img src="https://infinityro.vtexassets.com/arquivos/ids/179979-800-800?aspect=true&height=800&v=637781943039130000&width=800" alt="Sistem interfon nou"><strong>Instalăm un sistem nou</strong><small>Montăm un sistem complet nou pentru scară.</small></label>
 <label class="product-card"><input type="radio" name="workType" value="modernizare"><img src="https://www.ssc.ro/image/cache/catalog/videointerfon-resel/ISCP-01N-videointerfon-resel-bloc-vila-3-1200x1200h.JPG" alt="Modernizare interfon existent"><strong>Modernizăm instalația existentă</strong><small>Păstrăm sau adaptăm instalația existentă, în funcție de compatibilitate.</small></label>
 </div>
 <div id="existingNetworkField" class="hidden">
 <label style="font-size:12px;font-weight:850;color:#344454">Ce tip de interfon este instalat acum?</label>
 <div class="product-grid existing-grid">
 <label class="product-card"><input type="radio" name="existingNetwork" value="resel"><img src="https://www.ssc.ro/image/cache/catalog/videointerfon-resel/ISCP-01N-videointerfon-resel-bloc-vila-3-1200x1200h.JPG" alt="Panou interfon RESEL"><strong>RESEL</strong><small>Instalație RESEL</small></label>
-<label class="product-card"><input type="radio" name="existingNetwork" value="tehnoton"><img src="https://www.bufsecurity.ro/images/products/070324R0901.jpg" alt="Interfon Tehnoton"><strong>TEHNOTON</strong><small>Instalație Tehnoton</small></label>
+<label class="product-card"><input type="radio" name="existingNetwork" value="tehnoton"><img src="https://thales.shop/22842-large_default/interfon-de-interior-audio-compatibil-doar-cu-interfoanele-tehnoton.jpg" alt="Interfon Tehnoton"><strong>TEHNOTON</strong><small>Instalație Tehnoton</small></label>
 <label class="product-card"><input type="radio" name="existingNetwork" value="electra_analogic"><img src="https://infinityro.vtexassets.com/arquivos/ids/179979-800-800?aspect=true&height=800&v=637781943039130000&width=800" alt="Panou Electra analogic PES.A255"><strong>ELECTRA analogic</strong><small>Panou exterior PES.A255</small></label>
 <label class="product-card"><input type="radio" name="existingNetwork" value="electra_digital"><img src="https://www.spy-shop.ro/media/catalog/product/cache/1/image/e091ffec11a60d65790217806e67896c/v/i/videointerfon-exterior-electra-classic-line-p4s.vbs_-800-tvl_-rfid_-255-posturi.jpg" alt="Panou Electra digital"><strong>ELECTRA digital</strong><small>Instalație digitală Electra</small></label>
 </div>
@@ -75,7 +75,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
 <script>
 const sb=window.supabase.createClient('https://typlkmoadfzjnhfguypg.supabase.co','sb_publishable_R3KwKUwz9Pwm0oQbap7PvQ_g1S-Citz');
-const $=id=>document.getElementById(id);let tariffs={},lines=[],estimate=null;\nfunction workType(){return document.querySelector('input[name=workType]:checked')?.value||'nou'}\nfunction existingNetwork(){return document.querySelector('input[name=existingNetwork]:checked')?.value||''}\nfunction syncWorkType(){const modern=workType()==='modernizare';$('existingNetworkField').classList.toggle('hidden',!modern);if(!modern)document.querySelectorAll('input[name=existingNetwork]').forEach(x=>x.checked=false);recalc()}\ndocument.querySelectorAll('input[name=workType]').forEach(x=>x.addEventListener('change',syncWorkType));document.querySelectorAll('input[name=existingNetwork]').forEach(x=>x.addEventListener('change',recalc));
+const $=id=>document.getElementById(id);let tariffs={},lines=[],estimate=null;\nfunction workType(){return document.querySelector('input[name=workType]:checked')?.value||''}\nfunction existingNetwork(){return document.querySelector('input[name=existingNetwork]:checked')?.value||''}\nfunction syncWorkType(){const modern=workType()==='modernizare';$('existingNetworkField').classList.toggle('hidden',!modern);if(!modern)document.querySelectorAll('input[name=existingNetwork]').forEach(x=>x.checked=false);recalc()}\ndocument.querySelectorAll('input[name=workType]').forEach(x=>x.addEventListener('change',syncWorkType));document.querySelectorAll('input[name=existingNetwork]').forEach(x=>x.addEventListener('change',recalc));
 const money=n=>Number(n||0).toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})+' lei';
 const num=id=>Math.max(0,Number($(id).value||0));
 function status(text,kind='status'){$('formMsg').className=kind;$('formMsg').textContent=text}
@@ -97,7 +97,7 @@ function recalc(){
  if(sys==='kit_digital'&&tariff(postKey)>0){const pv=apt*tariff(postKey);lines.push({name:tariffs[postKey].denumire,qty:apt,unit:'buc',value:pv});total+=pv}
  const add=(check,key,qid,label)=>{if($(check).checked&&tariff(key)>0){const qty=Math.max(1,num(qid));const value=qty*tariff(key);lines.push({name:label||tariffs[key].denumire,qty,unit:tariffs[key].unitate,value});total+=value}};
  add('yala','yala_electromagnetica','yalaQty');add('amortizor','amortizor_hidraulic','amortizorQty');add('tag','tag_acces','tagQty');
-  const missing=[];if(!base)missing.push('prețul pachetului selectat nu este încă configurat');
+  const missing=[];if(!workType())missing.push('Alege dacă instalăm un sistem nou sau modernizăm instalația existentă');if(workType()==='modernizare'&&!existingNetwork())missing.push('Selectează tipul instalației existente');if(!base)missing.push('prețul pachetului selectat nu este încă configurat');
  if(sys==='kit_digital'&&!tariff(postKey))missing.push('prețul postului interior selectat nu este configurat');
  if($('yala').checked&&!tariff('yala_electromagnetica'))missing.push('prețul yalei nu este configurat');
  if($('amortizor').checked&&!tariff('amortizor_hidraulic'))missing.push('prețul amortizorului nu este configurat');

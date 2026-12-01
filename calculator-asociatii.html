@@ -31,7 +31,6 @@
 <label class="option"><input id="yala" type="checkbox"><span>Yală electromagnetică<small>Calculată per scară / intrare</small></span><input id="yalaQty" class="qty" type="number" min="1" max="30" value="1" aria-label="Număr yale"></label>
 <label class="option"><input id="amortizor" type="checkbox"><span>Amortizor hidraulic<small>Calculat per scară / intrare</small></span><input id="amortizorQty" class="qty" type="number" min="1" max="30" value="1" aria-label="Număr amortizoare"></label>
 <label class="option"><input id="tag" type="checkbox"><span>Taguri de acces suplimentare<small>Alege numărul de taguri</small></span><input id="tagQty" class="qty" type="number" min="1" max="500" value="10" aria-label="Număr taguri"></label>
-<label class="option"><input id="labor" type="checkbox"><span>Manoperă separată<small>Se adaugă numai dacă nu este inclusă în pachetul de bază</small></span></label>
 </div>
 <h2 style="margin-top:24px">3. Date de contact</h2>
 <div class="grid">
@@ -65,13 +64,11 @@ function recalc(){
  if(base>0){const v=apt*base;lines.push({name:tariffs[sys].denumire+' · include 2 cartele / apartament',qty:apt,unit:'apartamente',value:v});total+=v;lines.push({name:'Cartele de apartament incluse în pachet',qty:apt*2,unit:'buc',value:0})}
  const add=(check,key,qid,label)=>{if($(check).checked&&tariff(key)>0){const qty=Math.max(1,num(qid));const value=qty*tariff(key);lines.push({name:label||tariffs[key].denumire,qty,unit:tariffs[key].unitate,value});total+=value}};
  add('yala','yala_electromagnetica','yalaQty');add('amortizor','amortizor_hidraulic','amortizorQty');add('tag','tag_acces','tagQty');
- if($('labor').checked)add('labor','manopera_apartament','apartments');
- const missing=[];if(!base)missing.push('prețul pachetului selectat nu este încă configurat');
+  const missing=[];if(!base)missing.push('prețul pachetului selectat nu este încă configurat');
  if($('yala').checked&&!tariff('yala_electromagnetica'))missing.push('prețul yalei nu este configurat');
  if($('amortizor').checked&&!tariff('amortizor_hidraulic'))missing.push('prețul amortizorului nu este configurat');
  if($('tag').checked&&!tariff('tag_acces'))missing.push('prețul tagului nu este configurat');
- if($('labor').checked&&!tariff('manopera_apartament'))missing.push('prețul manoperei nu este configurat');
- estimate=missing.length?null:total;
+  estimate=missing.length?null:total;
  $('total').textContent=estimate===null?'La solicitare':money(total);
  $('perApartment').textContent=estimate===null?'Solicită o ofertă personalizată.':money(total/apt)+' / apartament';
  $('estimateState').textContent=missing.length?missing.join(' · '):'Estimare calculată pentru '+apt+' apartamente și '+stairs+' scări / intrări';
@@ -87,14 +84,14 @@ async function loadTariffs(){
  if(!Object.keys(tariffs).length)$('estimateState').textContent='Tarifele sunt în curs de configurare. Poți trimite o solicitare pentru ofertă personalizată.';
  recalc();
 }
-['apartments','stairs','system','yala','yalaQty','amortizor','amortizorQty','tag','tagQty','labor'].forEach(id=>$(id).addEventListener('input',recalc));
+['apartments','stairs','system','yala','yalaQty','amortizor','amortizorQty','tag','tagQty'].forEach(id=>$(id).addEventListener('input',recalc));
 $('send').onclick=async()=>{
  if($('website').value)return;
  const name=$('name').value.trim(),phone=$('phone').value.trim(),address=$('address').value.trim();
  if(!name||!phone||!address){status('Completează numele, telefonul și adresa imobilului.','status err');return}
  if(phone.replace(/\D/g,'').length<9){status('Verifică numărul de telefon.','status err');return}
  const c=recalc(),systemLabel=$('system').selectedOptions[0].textContent;
- const config={apartamente:c.apt,scari:c.stairs,sistem:c.sys,sistem_denumire:systemLabel,optiuni:{yala:$('yala').checked?num('yalaQty'):0,amortizor:$('amortizor').checked?num('amortizorQty'):0,taguri:$('tag').checked?num('tagQty'):0,manopera_separata:$('labor').checked},linii:c.lines,estimare:c.total,tarife_lipsa:c.missing};
+ const config={apartamente:c.apt,scari:c.stairs,sistem:c.sys,sistem_denumire:systemLabel,optiuni:{yala:$('yala').checked?num('yalaQty'):0,amortizor:$('amortizor').checked?num('amortizorQty'):0,taguri:$('tag').checked?num('tagQty'):0},linii:c.lines,estimare:c.total,tarife_lipsa:c.missing};
  const description='Solicitare ofertă pentru scară de bloc. '+c.apt+' apartamente, '+c.stairs+' scări, '+systemLabel+'. '+c.lines.map(x=>x.name+' x '+x.qty+' = '+money(x.value)).join('; ')+(c.total===null?' Estimare indisponibilă: '+c.missing.join('; '):' Total estimativ: '+money(c.total));
  const payload={numar:'CALC-'+Date.now().toString(36).toUpperCase(),nume:name,telefon:phone,email:$('email').value.trim()||null,adresa:address,asociatie:$('association').value.trim()||null,tip:'Ofertă interfon scară de bloc',descriere:description,configuratie:config,pret_estimativ:c.total,status:'Nou'};
  $('send').disabled=true;$('send').textContent='Se trimite…';
